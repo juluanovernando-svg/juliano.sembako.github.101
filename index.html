@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kios Sembako G. Obos VII</title>
+    <style>
+        :root {
+            --purple: #5c2d91;
+            --yellow: #ffde00;
+        }
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+            padding-bottom: 50px;
+        }
+        .header {
+            background: var(--purple);
+            color: var(--yellow);
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .container {
+            padding: 15px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            background: var(--yellow);
+            color: var(--purple);
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .item-row {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .item-row:last-child { border-bottom: none; }
+        
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            accent-color: var(--purple);
+        }
+
+        .item-info b { display: block; color: #333; }
+        .item-info span { font-size: 0.85em; color: #777; }
+
+        /* Gaya saat dicentang */
+        input[type="checkbox"]:checked + .item-info b {
+            text-decoration: line-through;
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2 style="margin:0">KIOS SEMBAKO</h2>
+    <small style="color:white">Daftar Stok G. Obos VII</small>
+</div>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">Dapur Utama</div>
+        <div class="item-row">
+            <input type="checkbox">
+            <div class="item-info"><b>Minyak Goreng</b><span>Kemasan 1L, 2L, Gelas</span></div>
+        </div>
+        <div class="item-row">
+            <input type="checkbox">
+            <div class="item-info"><b>Garam & Penyedap</b><span>Masako, Royco, Micin</span></div>
+        </div>
+        <div class="item-row">
+            <input type="checkbox">
+            <div class="item-info"><b>Tepung-tepungan</b><span>Terigu, Tapioka, Beras</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Instan & Minuman</div>
+        <div class="item-row">
+            <input type="checkbox">
+            <div class="item-info"><b>Mie Instan</b><span>Goreng & Kuah</span></div>
+        </div>
+        <div class="item-row">
+            <input type="checkbox">
+            <div class="item-info"><b>Kopi & Teh</b><span>Sachet 3-in-1, Teh Celup</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Mandi & Cuci</div>
+        <div class="item-row">
+            <input type="checkbox">
+            <div class="item-info"><b>Sabun & Sampo</b><span>Batang, Cair, Sachet</span></div>
+        </div>
+        <div class="item-row">
+            <input type="checkbox">
+            <div class="item-info"><b>Deterjen</b><span>Sachet Ekonomi/Rinso/Downy</span></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Fitur sederhana agar centang tersimpan saat web ditutup
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach((cb, index) => {
+        cb.checked = localStorage.getItem('item-' + index) === 'true';
+        cb.onchange = () => localStorage.setItem('item-' + index, cb.checked);
+    });
+</script>
+
+</body>
+</html>
